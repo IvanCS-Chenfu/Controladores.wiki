@@ -5,6 +5,9 @@
     - [1.3. Elementos](#13-Elementos)
     - [1.4. Tipos de Algoritmos](#14-Tipos-de-Algoritmos)
 - [2. DMC](#2-DMC-Dinamic-Matrix-Control)
+    - [2.1. Introducción](#21-Introducción)
+    - [2.2. Futuro](#22-Futuro)
+    - [2.3. Perturbaciones](#23-Perturbaciones)
     
 
 # 1. MPC (Model Predict Control)
@@ -66,7 +69,7 @@ $$
 
 ## 2.3. Perturbaciones
 Siempre van a ocurrir perturbaciones en el sistema
-- Error de Predicción Actual: Salida real $y_m$ menos la salida estimada $\hat{y}$
+- Error de Predicción Actual: Suponemos que el modelo y la planta funcionan igual. Sin embargo, en la planta pueden existir perturbaciones. La diferencia entre la salida real $y_m$ y la salida del modelo $\hat{y}$, serán las perturbaciones. 
 
 <p align="center">
   <img width="600" alt="image" src="https://github.com/user-attachments/assets/328f6387-62b9-4819-9855-2aa3f30234a7" />
