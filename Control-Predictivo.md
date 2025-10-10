@@ -26,4 +26,32 @@
 
 
 # 2. DMC (Dinamic Matrix Control)
+## 2.1. Introducción 
+Basada en la respuesta de una planta ante una entrada escalón
 
+<img width="1333" height="363" alt="image" src="https://github.com/user-attachments/assets/5b6e85af-4d69-437d-89ed-16bbe85ab230" />
+
+- $y_0$: Valor inicial de la salida.
+- $g_i$: Respuesta al Escalón.
+- $\Delta u$: Variaciones en la entrada
+- $i$: Cada una de las barras.
+
+$$
+{y(t) = y_0 + \sum_{i=1}^{\infty}(g_i \Delta u (t - i))} \tag{2.1}
+$$
+
+## 2.2. Futuro
+Desde el presente, vemos que pasaría si nos movemos $k$ pasos hacia el futuro.
+
+$$
+{\hat{y}(\dfrac{t+k}{t})}  \tag{2.2}
+$$
+
+Juntando las ecuaciones (2.1) y (2.2) obtenemos
+
+$$
+{\hat{y}(\dfrac{t+k}{t}) = y_0 + \sum_{i=1}^{\infty}(g_i \Delta u (t + k - i))} \tag{2.3}
+$$
+
+- Si $k-i \> 0$ hablamos de Futuro.
+- Si $k-i \< 0$ hablamos de Pasado.
