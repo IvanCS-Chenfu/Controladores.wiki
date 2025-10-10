@@ -84,3 +84,25 @@ $$
 $$
 \Huge{{n(t) = \hat{n}(\dfrac{t+k}{t})} \tag{2.2.2}}
 $$
+
+Juntamos dichas ecuaciones con la ecuacion (2.1.4)
+
+$$
+\Huge{{\hat{y}(\dfrac{t+k}{t}) = y_0 + \sum_{i=1}^{k}(g_i \Delta u (t + k - i)) + \sum_{i=k+1}^{\infty}(g_i \Delta u (t + k - i)) + n(t)} \tag{2.2.3}}
+$$
+
+$$
+\Huge{{\hat{y}(\dfrac{t+k}{t}) = y_0 + \sum_{i=1}^{k}(g_i \Delta u (t + k - i)) + \sum_{i=k+1}^{\infty}(g_i \Delta u (t + k - i)) + y_m(t) - \hat{y}(\dfrac{t}{t})} \tag{2.2.4}}
+$$
+
+Si no introducimos la perturbación, la planta se encuentra en lazo abierto (solo controlamos el modelo el cual no varía ante perturbaciones).
+
+<p align="center">
+  <img width="700" alt="image" src="https://github.com/user-attachments/assets/f23b27ed-eec6-4818-b7f7-d3ccd90f138a" />
+</p>
+
+Deberemos introducir la perturbación.
+
+<p align="center">
+   <img width="700" alt="image" src="https://github.com/user-attachments/assets/d7054166-17ba-4633-957b-24b873024867" />
+</p>
