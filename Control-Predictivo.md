@@ -10,6 +10,7 @@
     - [2.3. Perturbaciones](#23-Perturbaciones)
     - [2.4. Horizonte de Predicción](#24-Horizonte-de-Predicción)
     - [2.5. Función Objetivo o  Costo](#25-Función-Objetivo-o-Costo)
+    - [2.6. Pasos](#26-Pasos) 
     
 
 # 1. MPC (Model Predict Control)
@@ -325,6 +326,6 @@ En la matriz dada por la ecuacion (2.4.5), $(W - F)$ es lo único que varía. Po
 ## 2.6. Pasos
 - Leo la salida de la planta $y(t)$.
 - Calculo el vector de respuesta libre $F(t)$
-- Calculo $K = (G^\top \delta \ G + \lambda I)}^{-1} * G^\top {\lambda}^\top $.
+- Calculo $K = {(G^\top \delta \ G + \lambda I)}^{-1} * G^\top {\lambda}^\top $.
 - Calculo $\Delta U = K * (W - F)$
 - Calculo $U = U_anterior + \Delta U$
