@@ -257,7 +257,7 @@ $$
 \Huge{{J = \sum_{j=1}^{P}(\delta(j) \ [\hat{y}(\dfrac{t+j}{t}) - W(t+j)]²) \ + \ \sum_{j=1}^{N}(\lambda(j) \ [\Delta u (t + j - 1)]²)}\tag{2.4.1}}
 $$
 
-### 2.4.2. Operaciones Matemáticas (Matrices)
+### 2.5.1. Operaciones Matemáticas (Matrices)
 
 $$
 \Huge{
@@ -296,5 +296,27 @@ $$
 $$
 
 $$
-\Huge{J = [(U^\top * G^\top) \delta \ (G * U) + {(F - W)}^T \delta \ (G * U) + {(F - W)}^\top \delta \ (F - W)] + \lambda U^\top U}
+\Huge{J = [(U^\top * G^\top) \delta \ (G * U) + (U^\top * G^\top) \delta \ (F - W) + {(F - W)}^T \delta \ (G * U) + {(F - W)}^\top \delta \ (F - W)] + \lambda U^\top U}
 $$
+
+$$
+\Huge{J = [(U^\top * G^\top) \delta \ (G * U) + 2 * {(F - W)}^T \delta \ (G * U) + {(F - W)}^\top \delta \ (F - W)] + \lambda U^\top U}
+$$
+
+$$
+\Huge{J = U^\top * (G^\top \delta \ G + \lambda I) * U + 2 * {(F - W)}^T \delta \ (G * U) + {(F - W)}^\top \delta \ (F - W)}
+$$
+
+$$
+\Huge{\dfrac{\partial X}{\partial A} (X^\top * A * X) = 2 * A * X}
+$$
+
+$$
+\Huge{{\dfrac{\partial J}{\partial U} = 2 * (G^\top \delta \ G + \lambda I) * U + 2 * {(F - W)}^T \delta \ G = 0}\tag{2.4.4}}
+$$
+
+$$
+\Huge{{U = {(G^\top \delta \ G + \lambda I)}^{-1} * G^\top {\lambda}^\top (W - F) }\tag{2.4.5}}
+$$
+
+En la matriz dada por la ecuacion (2.4.5), $(W - F)$ es lo único que varía. Por eso, para obtener $\Delta U$ nos quedaremos solo con la primera fila de dicha matriz.
