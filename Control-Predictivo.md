@@ -8,6 +8,7 @@
     - [2.1. Introducción](#21-Introducción)
     - [2.2. Futuro](#22-Futuro)
     - [2.3. Perturbaciones](#23-Perturbaciones)
+    - [2.4. Horizonte de Predicción](#24-Horizonte-de-Predicción)
     
 
 # 1. MPC (Model Predict Control)
@@ -106,3 +107,117 @@ Deberemos introducir la perturbación.
 <p align="center">
    <img width="700" alt="image" src="https://github.com/user-attachments/assets/d7054166-17ba-4633-957b-24b873024867" />
 </p>
+
+Problema: $n(t)$ tiene tanto elementos del pasado como del futuro y nosotros queremos separar en la ecuación $\hat{y}(\dfrac{t+k}{t})$ los elementos del pasado con los del futuro.
+
+### 2.3.4. Operaciones Matemáticas
+
+$$
+\Huge{{\hat{y}(\dfrac{t+k}{t}) = y_0 + \sum_{i=1}^{k}(g_i \Delta u (t + k - i)) + \sum_{i=k+1}^{\infty}(g_i \Delta u (t + k - i)) + y_m(t) - \hat{y}(\dfrac{t}{t})} \tag{2.2.4}}
+$$
+
+$$
+\Huge{{\hat{y}(\dfrac{t}{t}) = y_0 + \sum_{i=1}^{\infty}(g_i \Delta u (t - i))} \tag{2.1.1}}
+$$
+
+$$
+\Huge{{\hat{y_p} = y_m(t) + \sum_{i=k+1}^{\infty}(g_i \Delta u (t + k - i)) - \hat{y}(\dfrac{t}{t})} \tag{2.2.5}}
+$$
+
+$$
+\Huge{\hat{y_p} = y_m(t) + \sum_{i=k+1}^{\infty}(g_i \Delta u (t + k - i)) - \sum_{i=1}^{\infty}(g_i \Delta u (t - i))}
+$$
+
+$$
+j = i - k
+$$
+
+$$
+\Huge{\hat{y_p} = y_m(t) + \sum_{j=1}^{\infty}(g_{j+k} \Delta u (t -j)) - \sum_{i=1}^{\infty}(g_i \Delta u (t - i))}
+$$
+
+$$
+\Huge{\hat{y_p} = y_m(t) + \sum_{j=1}^{\infty}(g_{j+k} \Delta u (t -j)) - \sum_{j=1}^{\infty}(g_j \Delta u (t - j))}
+$$
+
+$$
+\Huge{\hat{y_p} = y_m(t) + \sum_{j=1}^{\infty}((g_{j+k}-g_j) \Delta u (t -j))}$$
+
+<p align="center">
+   <img width="800" alt="image" src="https://github.com/user-attachments/assets/d4abab37-cda2-45e6-af85-bfeb8bba5f31" />
+</p>
+
+$$
+\Huge{{\hat{y_p} = y_m(t) + \sum_{j=1}^{M}((g_{j+k}-g_j) \Delta u (t -j))} \tag{2.2.6} }
+$$
+
+$$
+\Huge{{\hat{y}(\dfrac{t+k}{t}) = y_0 + \sum_{i=1}^{k}(g_i \Delta u (t + k - i))} + y_m(t) + \sum_{j=1}^{M}((g_{j+k}-g_j) \Delta u (t -j))\tag{2.2.7}}
+$$
+
+## 2.4. Horizonte de Predicción
+Vamos a mirar el tiempo desde $t$ hasta $t+P$
+
+<p align="center">
+   <img width="500" alt="image" src="https://github.com/user-attachments/assets/e0246dbf-9087-4873-8745-dd05e4e63d0b" />
+</p>
+
+### 2.4.1. Operaciones Matemáticas (Matrices)
+
+$$
+\Huge{{\hat{y}(\dfrac{t+k}{t}) = y_0 + \sum_{i=1}^{k}(g_i \Delta u (t + k - i))} + y_m(t) + \sum_{j=1}^{M}((g_{j+k}-g_j) \Delta u (t -j))\tag{2.2.7}}
+$$
+
+$$
+\Huge{{f(t+k) = y_m(t) + \sum_{j=1}^{M}((g_{j+k}-g_j) \Delta u (t -j))}\tag{2.3.1}}
+$$
+
+$$
+\Huge{\hat{y}(\dfrac{t+k}{t}) = y_0 + \sum_{i=1}^{k}(g_i \Delta u (t + k - i)) + f(t+k)}
+$$
+
+$$
+\Huge{\hat{y}(\dfrac{t+1}{t}) = y_0 + g_1 \Delta u (t) + f(t+1)}
+$$
+
+$$
+\Huge{\hat{y}(\dfrac{t+2}{t}) = y_0 + g_1 \Delta u (t + 1) + g_2 \Delta u (t) + f(t+2)}
+$$
+
+$$
+\Huge{\hat{y}(\dfrac{t+3}{t}) = y_0 + g_1 \Delta u (t+2) + g_2 \Delta u (t+1) + g_3 \Delta u (t) + f(t+3)}
+$$
+
+$$
+\Huge{\hat{y}(\dfrac{t+P}{t}) = y_0 + g_1 \Delta u (t+P-1) + g_2 \Delta u (t+P-2) + ... + f(t+P)}
+$$
+
+$$
+\Huge{
+\begin{bmatrix}
+\hat{y}(\dfrac{t+1}{t}) \\
+\hat{y}(\dfrac{t+2}{t}) \\
+\vdots \\
+\hat{y}(\dfrac{t+P}{t})
+\end{bmatrix}=\hat{Y}
+}
+$$
+
+$$
+\Huge{
+\begin{bmatrix}
+g_1 & 0 & cdots & 0 \\
+g_2 & g_1 & cdots & 0 \\
+\vdots & \vdots & \ddots & \vdots \\
+g_P & g_{P-1} & \cdots & g_1
+\end{bmatrix}=G
+}
+$$
+
+$$
+\begin{pmatrix}
+1 & \cdots & n \\
+\vdots & \ddots & \vdots \\
+1 & \cdots & n
+\end{pmatrix}
+$$
