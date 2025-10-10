@@ -9,6 +9,7 @@
     - [2.2. Futuro](#22-Futuro)
     - [2.3. Perturbaciones](#23-Perturbaciones)
     - [2.4. Horizonte de Predicción](#24-Horizonte-de-Predicción)
+    - [2.5. Función Objetivo o  Costo](#25-Función-Objetivo-o-Costo)
     
 
 # 1. MPC (Model Predict Control)
@@ -206,8 +207,8 @@ $$
 $$
 \Huge{
 \begin{bmatrix}
-g_1 & 0 & cdots & 0 \\
-g_2 & g_1 & cdots & 0 \\
+g_1 & 0 & \cdots & 0 \\
+g_2 & g_1 & \cdots & 0 \\
 \vdots & \vdots & \ddots & \vdots \\
 g_P & g_{P-1} & \cdots & g_1
 \end{bmatrix}=G
@@ -215,9 +216,85 @@ g_P & g_{P-1} & \cdots & g_1
 $$
 
 $$
-\begin{pmatrix}
-1 & \cdots & n \\
-\vdots & \ddots & \vdots \\
-1 & \cdots & n
-\end{pmatrix}
+\Huge{
+\begin{bmatrix}
+\Delta u (t) \\
+\Delta u (t+1) \\
+\vdots \\
+\Delta u (t+P-1)
+\end{bmatrix}=U
+}
+$$
+
+$$
+\Huge{
+\begin{bmatrix}
+f(t+1) \\
+f(t+2) \\
+\vdots \\
+f(t+P)
+\end{bmatrix}=F
+}
+$$
+
+$$
+\Huge{{\hat{Y} = G * U + F}\tag{2.3.2}}
+$$
+
+<p align="center">
+   <img width="800" alt="image" src="https://github.com/user-attachments/assets/ff62505b-b8d4-48d7-8677-606aca7f07ab" />
+</p>
+
+## 2.5. Función Objetivo o Costo
+La meta de esta función objetivo es seguir referencias futuras y ponderar el esfuerzo de control
+
+- $\delta(j)$: Peso de la Función de Predicción.
+- $W(t + j)$: Referencias futuras. Setpoints del futuro (si no sé los setpoints futuros entonces $W$ es igual mi referencia actual).
+- $\lambda(j)$: Peso de la Función de Control.
+- $N$: Horizonte de Control.
+
+$$
+\Huge{{J = \sum_{j=1}^{P}(\delta(j) \ [\hat{y}(\dfrac{t+j}{t}) - W(t+j)]²) \ + \ \sum_{j=1}^{N}(\lambda(j) \ [\Delta u (t + j - 1)]²)}\tag{2.4.1}}
+$$
+
+### 2.4.2. Operaciones Matemáticas (Matrices)
+
+$$
+\Huge{
+\begin{bmatrix}
+\hat{y}(\dfrac{t+1}{t})-W(t+1) \\
+\hat{y}(\dfrac{t+2}{t})-W(t+2) \\
+\vdots \\
+\hat{y}(\dfrac{t+P}{t})-W(t+P)
+\end{bmatrix}=(\hat{Y}-W)
+}
+$$
+
+$$
+\Huge{
+\begin{bmatrix}
+\delta_1 & 0 & \cdots & 0 \\
+0 & \delta_1  & \cdots & 0 \\
+\vdots & \vdots & \ddots & \vdots \\
+0 & 0 & \cdots & \delta_1 
+\end{bmatrix}=\delta 
+}
+$$
+
+$$
+\Huge{{J = {(\hat{Y}-W)}^\top \delta \ (\hat{Y}-W) + \lambda U^\top U}\tag{2.4.2}}
+$$
+
+$$
+\Huge{{J = {(G * U + F - W)}^\top \delta \ (G * U + F - W) + \lambda U^\top U}\tag{2.4.3}}
+$$
+
+Minimizamos J : $\dfrac{\partial J}{\partial U} = 0$
+
+$$
+\Huge{J = (U^\top * G^\top + {(F - W)}^\top) \delta \ (G * U + F - W) + \lambda U^\top U}
+$$
+
+$$
+\Huge{J = [(U^\top * G^\top) \delta \ (G * U) + {(F - W)}^T \delta \ (G * U) + {(F - W)}^\top \delta \ (F - W)] + \lambda U^\top U}
 $$
