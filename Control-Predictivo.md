@@ -6,7 +6,7 @@
     - [1.4. Tipos de Algoritmos](#14-Tipos-de-Algoritmos)
 - [2. DMC](#2-DMC-Dinamic-Matrix-Control)
     - [2.1. Introducción](#21-Introducción)
-    - [2.2. Respuesta Escalón](#22-Respuesta-Escalón)
+    - [2.2. Respuesta a Escalón](#22-Respuesta-a-Escalón)
     - [2.3. Futuro](#23-Futuro)
     - [2.4. Perturbaciones](#24-Perturbaciones)
     - [2.5. Horizonte de Predicción](#25-Horizonte-de-Predicción)
