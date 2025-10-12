@@ -119,23 +119,23 @@ Siempre van a ocurrir perturbaciones en el sistema.
 </p>
 
 $$
-\Huge{{n(t) = y_m(t) - \hat{y}(t)} \tag{2.4.1}}
+\Huge{{n(t) = y_m(t) - y(t)} \tag{2.4.1}}
 $$
 
 - Error de Predicción Futura: Va a ser igual
 
 $$
-\Huge{{n(t) = \hat{n}(t+k)} \tag{2.4.2}}
+\Huge{{n(t) = n(t+k)} \tag{2.4.2}}
 $$
 
 Juntamos dichas ecuaciones con la ecuacion (2.3.2)
 
 $$
-\Huge{{\hat{y}(t+k) = y_0 + \sum_{i=1}^{k}(g_i \Delta u (t + k - i)) + \sum_{i=k+1}^{\infty}(g_i \Delta u (t + k - i)) + n(t)} \tag{2.4.3}}
+\Huge{{y(t+k) = \sum_{i=1}^{k}(g_i \Delta u (t + k - i)) + \sum_{i=k+1}^{\infty}(g_i \Delta u (t + k - i)) + n(t)} \tag{2.4.3}}
 $$
 
 $$
-\Huge{{\hat{y}(t+k) = y_0 + \sum_{i=1}^{k}(g_i \Delta u (t + k - i)) + \sum_{i=k+1}^{\infty}(g_i \Delta u (t + k - i)) + y_m(t) - \hat{y}(t)} \tag{2.4.4}}
+\Huge{{y(t+k) = \sum_{i=1}^{k}(g_i \Delta u (t + k - i)) + \sum_{i=k+1}^{\infty}(g_i \Delta u (t + k - i)) + y_m(t) - y(t)} \tag{2.4.4}}
 $$
 
 Si no introducimos la perturbación, la planta se encuentra en lazo abierto (solo controlamos el modelo el cual no varía ante perturbaciones).
@@ -150,20 +150,20 @@ Deberemos introducir la perturbación.
    <img width="700" alt="image" src="https://github.com/user-attachments/assets/d7054166-17ba-4633-957b-24b873024867" />
 </p>
 
-Problema: $n(t)$ tiene tanto elementos del pasado como del futuro y nosotros queremos separar en la ecuación $\hat{y}(\dfrac{t+k}{t})$ los elementos del pasado con los del futuro. ¿?¿?¿?¿?¿?¿?
+Problema: $n(t)$ tiene tanto elementos del pasado como del futuro y nosotros queremos separar en la ecuación $y(t+k)$ los elementos del pasado con los del futuro. ¿?¿?¿?¿?¿?¿?
 
 ### 2.4.4. Operaciones Matemáticas
 
 $$
-\Huge{{\hat{y}(t+k) = \sum_{i=1}^{k}(g_i \Delta u (t + k - i)) + \sum_{i=k+1}^{\infty}(g_i \Delta u (t + k - i)) + y_m(t) - \hat{y}(t)} \tag{2.4.4}}
+\Huge{{y(t+k) = \sum_{i=1}^{k}(g_i \Delta u (t + k - i)) + \sum_{i=k+1}^{\infty}(g_i \Delta u (t + k - i)) + y_m(t) - y(t)} \tag{2.4.4}}
 $$
 
 $$
-\Huge{{\hat{y}(t) = \sum_{i=1}^{\infty}(g_i \Delta u (t - i))} \tag{2.2.1}}
+\Huge{{y(t) = \sum_{i=1}^{\infty}(g_i \Delta u (t - i))} \tag{2.2.1}}
 $$
 
 $$
-\Huge{{\hat{y_p} = y_m(t) + \sum_{i=k+1}^{\infty}(g_i \Delta u (t + k - i)) - \hat{y}(\dfrac{t}{t})} \tag{2.4.5}}
+\Huge{{\hat{y_p} = y_m(t) + \sum_{i=k+1}^{\infty}(g_i \Delta u (t + k - i)) - y(t)} \tag{2.4.5}}
 $$
 
 $$
@@ -183,7 +183,8 @@ $$
 $$
 
 $$
-\Huge{\hat{y_p} = y_m(t) + \sum_{j=1}^{\infty}((g_{j+k}-g_j) \Delta u (t -j))}$$
+\Huge{\hat{y_p} = y_m(t) + \sum_{j=1}^{\infty}((g_{j+k}-g_j) \Delta u (t -j))}
+$$
 
 <p align="center">
    <img width="800" alt="image" src="https://github.com/user-attachments/assets/d4abab37-cda2-45e6-af85-bfeb8bba5f31" />
@@ -194,7 +195,7 @@ $$
 $$
 
 $$
-\Huge{{\hat{y}(t+k) = \sum_{i=1}^{k}(g_i \Delta u (t + k - i))} + y_m(t) + \sum_{j=1}^{M}((g_{j+k}-g_j) \Delta u (t -j))\tag{2.4.7}}
+\Huge{{y(t+k) = \sum_{i=1}^{k}(g_i \Delta u (t + k - i))} + y_m(t) + \sum_{j=1}^{M}((g_{j+k}-g_j) \Delta u (t -j))\tag{2.4.7}}
 $$
 
 ## 2.5. Horizonte de Predicción
@@ -207,31 +208,31 @@ Vamos a mirar el tiempo desde $t + 1$ hasta $t+P$. Es decir, $k \in [1 , P]$
 ### 2.5.1. Operaciones Matemáticas (Matrices)
 
 $$
-\Huge{{\hat{y}(\dfrac{t+k}{t}) = y_0 + \sum_{i=1}^{k}(g_i \Delta u (t + k - i))} + y_m(t) + \sum_{j=1}^{M}((g_{j+k}-g_j) \Delta u (t -j))\tag{2.2.7}}
+\Huge{{y(t+k) = \sum_{i=1}^{k}(g_i \Delta u (t + k - i))} + y_m(t) + \sum_{j=1}^{M}((g_{j+k}-g_j) \Delta u (t -j))\tag{2.4.7}}
 $$
 
 $$
-\Huge{{f(t+k) = y_m(t) + \sum_{j=1}^{M}((g_{j+k}-g_j) \Delta u (t -j))}\tag{2.3.1}}
+\Huge{{f(t+k) = y_m(t) + \sum_{j=1}^{M}((g_{j+k}-g_j) \Delta u (t -j))}\tag{2.5.1}}
 $$
 
 $$
-\Huge{\hat{y}(\dfrac{t+k}{t}) = y_0 + \sum_{i=1}^{k}(g_i \Delta u (t + k - i)) + f(t+k)}
+\Huge{y(t+k) = \sum_{i=1}^{k}(g_i \Delta u (t + k - i)) + f(t+k)}
 $$
 
 $$
-\Huge{\hat{y}(\dfrac{t+1}{t}) = y_0 + g_1 \Delta u (t) + f(t+1)}
+\Huge{y(t+1) = g_1 \Delta u (t) + f(t+1)}
 $$
 
 $$
-\Huge{\hat{y}(\dfrac{t+2}{t}) = y_0 + g_1 \Delta u (t + 1) + g_2 \Delta u (t) + f(t+2)}
+\Huge{y(t+2) = g_1 \Delta u (t + 1) + g_2 \Delta u (t) + f(t+2)}
 $$
 
 $$
-\Huge{\hat{y}(\dfrac{t+3}{t}) = y_0 + g_1 \Delta u (t+2) + g_2 \Delta u (t+1) + g_3 \Delta u (t) + f(t+3)}
+\Huge{y(t+3) = g_1 \Delta u (t+2) + g_2 \Delta u (t+1) + g_3 \Delta u (t) + f(t+3)}
 $$
 
 $$
-\Huge{\hat{y}(\dfrac{t+P}{t}) = y_0 + g_1 \Delta u (t+P-1) + g_2 \Delta u (t+P-2) + ... + f(t+P)}
+\Huge{y(t+P) = g_1 \Delta u (t+P-1) + g_2 \Delta u (t+P-2) + ... + f(t+P)}
 $$
 
 $$
@@ -279,15 +280,15 @@ f(t+P)
 $$
 
 $$
-\Huge{{\hat{Y} = G * U + F}\tag{2.3.2}}
+\Huge{{\hat{Y} = G * U + F}\tag{2.5.2}}
 $$
 
 <p align="center">
    <img width="800" alt="image" src="https://github.com/user-attachments/assets/ff62505b-b8d4-48d7-8677-606aca7f07ab" />
 </p>
 
-## 2.5. Función Objetivo o Costo
-La meta de esta función objetivo es seguir referencias futuras y ponderar el esfuerzo de control
+## 2.6. Función Objetivo o Costo
+La meta de esta función objetivo es seguir referencias futuras y ponderar el esfuerzo de control. La primera parte es la diferencia entre las referencias dadas y el valor del modelo tanto ahora como en el futuro (queremos que la diferencia sea 0). La segunda parte es la señal de control (queremos que la señal de control sea mínima para que tenga que realizar el menor esfuerzo posible).
 
 - $\delta(j)$: Peso de la Función de Predicción.
 - $W(t + j)$: Referencias futuras. Setpoints del futuro (si no sé los setpoints futuros entonces $W$ es igual mi referencia actual).
@@ -295,10 +296,10 @@ La meta de esta función objetivo es seguir referencias futuras y ponderar el es
 - $N$: Horizonte de Control.
 
 $$
-\Huge{{J = \sum_{j=1}^{P}(\delta(j) \ [\hat{y}(\dfrac{t+j}{t}) - W(t+j)]²) \ + \ \sum_{j=1}^{N}(\lambda(j) \ [\Delta u (t + j - 1)]²)}\tag{2.4.1}}
+\Huge{{J = \sum_{j=1}^{P}(\delta(j) \ [y(t+j) - W(t+j)]²) \ + \ \sum_{j=1}^{N}(\lambda(j) \ [\Delta u (t + j - 1)]²)}\tag{2.6.1}}
 $$
 
-### 2.5.1. Operaciones Matemáticas (Matrices)
+### 2.6.1. Operaciones Matemáticas (Matrices)
 
 $$
 \Huge{
@@ -323,11 +324,11 @@ $$
 $$
 
 $$
-\Huge{{J = {(\hat{Y}-W)}^\top \delta \ (\hat{Y}-W) + \lambda U^\top U}\tag{2.4.2}}
+\Huge{{J = {(\hat{Y}-W)}^\top \delta \ (\hat{Y}-W) + \lambda U^\top U}\tag{2.6.2}}
 $$
 
 $$
-\Huge{{J = {(G * U + F - W)}^\top \delta \ (G * U + F - W) + \lambda U^\top U}\tag{2.4.3}}
+\Huge{{J = {(G * U + F - W)}^\top \delta \ (G * U + F - W) + \lambda U^\top U}\tag{2.6.3}}
 $$
 
 Minimizamos J : $\dfrac{\partial J}{\partial U} = 0$
@@ -353,19 +354,19 @@ $$
 $$
 
 $$
-\Huge{{\dfrac{\partial J}{\partial U} = 2 * (G^\top \delta \ G + \lambda I) * U + 2 * {(F - W)}^T \delta \ G = 0}\tag{2.4.4}}
+\Huge{{\dfrac{\partial J}{\partial U} = 2 * (G^\top \delta \ G + \lambda I) * U + 2 * {(F - W)}^T \delta \ G = 0}\tag{2.6.4}}
 $$
 
 $$
-\Huge{{\Delta U = {(G^\top \delta \ G + \lambda I)}^{-1} * G^\top {\lambda}^\top (W - F) }\tag{2.4.5}}
+\Huge{{\Delta U = {(G^\top \delta \ G + \lambda I)}^{-1} * G^\top {\lambda}^\top (W - F) }\tag{2.6.5}}
 $$
 
 En la matriz dada por la ecuacion (2.4.5), $(W - F)$ es lo único que varía. Por eso, para obtener $\Delta U$ nos quedaremos solo con la primera fila de dicha matriz.
 
 
-## 2.6. Pasos
+## 2.7. Pasos
 - Leo la salida de la planta $y(t)$.
-- Calculo el vector de respuesta libre $F(t)$
+- Calculo el vector de respuesta libre $F(t)$.
 - Calculo $K = {(G^\top \delta \ G + \lambda I)}^{-1} * G^\top {\lambda}^\top $.
-- Calculo $\Delta U = K * (W - F)$
-- Calculo $U = U_anterior + \Delta U$
+- Calculo $\Delta U = K * (W - F)$ (primera fila).
+- Calculo $U = U_anterior + \Delta U$.
