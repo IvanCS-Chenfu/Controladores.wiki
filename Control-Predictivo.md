@@ -33,45 +33,85 @@
 
 # 2. DMC (Dinamic Matrix Control)
 ## 2.1. Introducción 
-Basada en la respuesta de una planta ante una entrada escalón
+- Tenemos un modelo de nuestra planta. Como entrada vamos a atuar con una funcion "Step" y veremos como actúa.
+- Una vez visto como actúa, podremos suponer como puede actuar en el futuro.
+- Sabiendo como ha actuado en el pasado y como actuará en el futuro, podremos adelantarnos a referencias futuras y actuar mejor manera.
+
+- En resumen, este controlador reacciona al error actual, se anticipa a cambios futuros si los conoce y planifica acciones óptimas (todo esto gracias a utilizar un modelo del Proceso.
+
+## 2.2. Respuesta a Escalón
+
+Actuamos el modelo con una funcón "Step" y vemos como responde. Finalmente, desde que empieza a actuar obtenemos cada $i$ tiempos el valor de la respuesta $g_i$.
 
 <p align="center">
-   <img width="800" alt="image" src="https://github.com/user-attachments/assets/5b6e85af-4d69-437d-89ed-16bbe85ab230" />
+   <img width="800" alt="image" src="https://github.com/user-attachments/assets/fa8224cd-5e56-41e3-9129-87b092b1cbcb" />
 </p>
 
+El valor de la respuesta viene dado por la ecuación (2.2.1)
+
 - $y_0$: Valor inicial de la salida.
-- $g_i$: Respuesta al Escalón.
-- $\Delta u$: Variaciones en la entrada
-- $i$: Cada una de las barras.
+- $g_i$: Respuesta al escalón en el instante $i$.
+- $\Delta u$: Variaciones en la entrada: $\Delta u(t) = U(t) - U(t-1)$
 
 $$
-\Huge{{y(t) = y_0 + \sum_{i=1}^{\infty}(g_i \Delta u (t - i))} \tag{2.1.1}}
+\Huge{{y(t) = y_0 + \sum_{i=1}^{\infty}(g_i \Delta u (t - i))} \tag{2.2.1}}
 $$
 
-## 2.2. Futuro
-Desde el presente, vemos que pasaría si nos movemos $k$ pasos hacia el futuro.
+Esto se puede comprobar de la siguiente manera.
+
+## 2.3. Futuro
+
+Imaginemos que nos econtramos en un tiempo actual anterior a la acción del "Step": $t_act = t_0 - 1$. Si queremos ver cual es la respuesta de nuestro sistema en un instante $t_k = t_act + k$, vamos a utilizar la ecuación (2.2.1).
+
+Veamos primero el valor de $\Delta u$.
+
+$\Huge{\Delta u(t) = U(t) - U(t-1)}$
+
+Como nos encontramos en un escalón, **$\Delta u(t) = 1$ cuando $t = t_0$, en otro momento  $\Delta u(t) = 0$**.
+
+Utilicemos la ecuación (2.2.1) para ver la respuesta en tiempos futuros.
+
+- Primero: $t_k = t_1 = t_act + 1 = t_0 - 1 + 1 = t_0$.
 
 $$
-\Huge{{\hat{y}(\dfrac{t+k}{t})}  \tag{2.1.2}}
+\Huge{y(t_0) = (g_1 \Delta u (t_0 - 1)) + (g_2 \Delta u (t_0 - 2))+ (...) = 0}
 $$
 
-Juntando las ecuaciones (2.1.1) y (2.1.2) obtenemos
+- Segundo: $t_k = t_2 = t_act + 2 = t_0 - 1 + 2 = t_0 + 1$.
 
 $$
-\Huge{{\hat{y}(\dfrac{t+k}{t}) = y_0 + \sum_{i=1}^{\infty}(g_i \Delta u (t + k - i))} \tag{2.1.3}}
+\Huge{y(t_0 + 1) = (g_1 \Delta u (t_0)) + (g_2 \Delta u (t_0 - 1)) + (g_3 \Delta u (t_0 - 2)) + (...) = g_1}
 $$
+
+- Tercero: $t_k = t_3 = t_act + 3 = t_0 - 1 + 3 = t_0 + 2$.
+
+$$
+\Huge{y(t_0 + 2) = (g_1 \Delta u (t_0 + 1)) + (g_2 \Delta u (t_0)) + (g_3 \Delta u (t_0 - 1)) + (...) = g_2}
+$$
+
+Vemos como la ecuación (2.2.1) tiene sentido.
+
+Siendo $k$ el instante de tiempo futuro en el que queremos ver la respuesta, podemos sacar la siguiente ecuación.
+
+$$
+\Huge{{y(t + k) = \sum_{i=1}^{\infty}(g_i \Delta u (t + k - i))} \tag{2.3.1}}
+$$
+
+Sabiendo que si $t_act + k - i > t_act$ estamos hablando de tiempos futuros y si $t_act + k - i < t_act$ hablamos de tiempos pasados:
 
 - Si $k-i \> 0$ hablamos de Futuro.
 - Si $k-i \< 0$ hablamos de Pasado.
 
-Podemos separar los términos del pasado (segundo sumatorio) y del futuro (primer sumatorio).
+Esto puede hacer que la ecuación (2.3.1) se pueda dividir en dos sumatorios (el primero es la acción $u(t)$ en tiempos futuros y el segundo en tiempos pasados).
 
 $$
-\Huge{{\hat{y}(\dfrac{t+k}{t}) = y_0 + \sum_{i=1}^{k}(g_i \Delta u (t + k - i)) + \sum_{i=k+1}^{\infty}(g_i \Delta u (t + k - i))} \tag{2.1.4}}
+\Huge{{y(t + k) = \sum_{i=1}^{k}(g_i \Delta u (t + k - i)) + \sum_{i=k+1}^{\infty}(g_i \Delta u (t + k - i))} \tag{2.3.2}}
 $$
 
-## 2.3. Perturbaciones
-Siempre van a ocurrir perturbaciones en el sistema
+
+## 2.4. Perturbaciones
+Siempre van a ocurrir perturbaciones en el sistema.
+
 - Error de Predicción Actual: Suponemos que el modelo y la planta funcionan igual. Sin embargo, en la planta pueden existir perturbaciones. La diferencia entre la salida real $y_m$ y la salida del modelo $\hat{y}$, serán las perturbaciones. 
 
 <p align="center">
@@ -79,23 +119,23 @@ Siempre van a ocurrir perturbaciones en el sistema
 </p>
 
 $$
-\Huge{{n(t) = y_m(t) - \hat{y}(\dfrac{t}{t})} \tag{2.2.1}}
+\Huge{{n(t) = y_m(t) - \hat{y}(t)} \tag{2.4.1}}
 $$
 
 - Error de Predicción Futura: Va a ser igual
 
 $$
-\Huge{{n(t) = \hat{n}(\dfrac{t+k}{t})} \tag{2.2.2}}
+\Huge{{n(t) = \hat{n}(t+k)} \tag{2.4.2}}
 $$
 
-Juntamos dichas ecuaciones con la ecuacion (2.1.4)
+Juntamos dichas ecuaciones con la ecuacion (2.3.2)
 
 $$
-\Huge{{\hat{y}(\dfrac{t+k}{t}) = y_0 + \sum_{i=1}^{k}(g_i \Delta u (t + k - i)) + \sum_{i=k+1}^{\infty}(g_i \Delta u (t + k - i)) + n(t)} \tag{2.2.3}}
+\Huge{{\hat{y}(t+k) = y_0 + \sum_{i=1}^{k}(g_i \Delta u (t + k - i)) + \sum_{i=k+1}^{\infty}(g_i \Delta u (t + k - i)) + n(t)} \tag{2.4.3}}
 $$
 
 $$
-\Huge{{\hat{y}(\dfrac{t+k}{t}) = y_0 + \sum_{i=1}^{k}(g_i \Delta u (t + k - i)) + \sum_{i=k+1}^{\infty}(g_i \Delta u (t + k - i)) + y_m(t) - \hat{y}(\dfrac{t}{t})} \tag{2.2.4}}
+\Huge{{\hat{y}(t+k) = y_0 + \sum_{i=1}^{k}(g_i \Delta u (t + k - i)) + \sum_{i=k+1}^{\infty}(g_i \Delta u (t + k - i)) + y_m(t) - \hat{y}(t)} \tag{2.4.4}}
 $$
 
 Si no introducimos la perturbación, la planta se encuentra en lazo abierto (solo controlamos el modelo el cual no varía ante perturbaciones).
@@ -110,20 +150,20 @@ Deberemos introducir la perturbación.
    <img width="700" alt="image" src="https://github.com/user-attachments/assets/d7054166-17ba-4633-957b-24b873024867" />
 </p>
 
-Problema: $n(t)$ tiene tanto elementos del pasado como del futuro y nosotros queremos separar en la ecuación $\hat{y}(\dfrac{t+k}{t})$ los elementos del pasado con los del futuro.
+Problema: $n(t)$ tiene tanto elementos del pasado como del futuro y nosotros queremos separar en la ecuación $\hat{y}(\dfrac{t+k}{t})$ los elementos del pasado con los del futuro. ¿?¿?¿?¿?¿?¿?
 
-### 2.3.4. Operaciones Matemáticas
-
-$$
-\Huge{{\hat{y}(\dfrac{t+k}{t}) = y_0 + \sum_{i=1}^{k}(g_i \Delta u (t + k - i)) + \sum_{i=k+1}^{\infty}(g_i \Delta u (t + k - i)) + y_m(t) - \hat{y}(\dfrac{t}{t})} \tag{2.2.4}}
-$$
+### 2.4.4. Operaciones Matemáticas
 
 $$
-\Huge{{\hat{y}(\dfrac{t}{t}) = y_0 + \sum_{i=1}^{\infty}(g_i \Delta u (t - i))} \tag{2.1.1}}
+\Huge{{\hat{y}(t+k) = \sum_{i=1}^{k}(g_i \Delta u (t + k - i)) + \sum_{i=k+1}^{\infty}(g_i \Delta u (t + k - i)) + y_m(t) - \hat{y}(t)} \tag{2.4.4}}
 $$
 
 $$
-\Huge{{\hat{y_p} = y_m(t) + \sum_{i=k+1}^{\infty}(g_i \Delta u (t + k - i)) - \hat{y}(\dfrac{t}{t})} \tag{2.2.5}}
+\Huge{{\hat{y}(t) = \sum_{i=1}^{\infty}(g_i \Delta u (t - i))} \tag{2.2.1}}
+$$
+
+$$
+\Huge{{\hat{y_p} = y_m(t) + \sum_{i=k+1}^{\infty}(g_i \Delta u (t + k - i)) - \hat{y}(\dfrac{t}{t})} \tag{2.4.5}}
 $$
 
 $$
@@ -150,21 +190,21 @@ $$
 </p>
 
 $$
-\Huge{{\hat{y_p} = y_m(t) + \sum_{j=1}^{M}((g_{j+k}-g_j) \Delta u (t -j))} \tag{2.2.6} }
+\Huge{{\hat{y_p} = y_m(t) + \sum_{j=1}^{M}((g_{j+k}-g_j) \Delta u (t -j))} \tag{2.4.6} }
 $$
 
 $$
-\Huge{{\hat{y}(\dfrac{t+k}{t}) = y_0 + \sum_{i=1}^{k}(g_i \Delta u (t + k - i))} + y_m(t) + \sum_{j=1}^{M}((g_{j+k}-g_j) \Delta u (t -j))\tag{2.2.7}}
+\Huge{{\hat{y}(t+k) = \sum_{i=1}^{k}(g_i \Delta u (t + k - i))} + y_m(t) + \sum_{j=1}^{M}((g_{j+k}-g_j) \Delta u (t -j))\tag{2.4.7}}
 $$
 
-## 2.4. Horizonte de Predicción
-Vamos a mirar el tiempo desde $t$ hasta $t+P$
+## 2.5. Horizonte de Predicción
+Vamos a mirar el tiempo desde $t + 1$ hasta $t+P$. Es decir, $k \in [1 , P]$
 
 <p align="center">
    <img width="500" alt="image" src="https://github.com/user-attachments/assets/e0246dbf-9087-4873-8745-dd05e4e63d0b" />
 </p>
 
-### 2.4.1. Operaciones Matemáticas (Matrices)
+### 2.5.1. Operaciones Matemáticas (Matrices)
 
 $$
 \Huge{{\hat{y}(\dfrac{t+k}{t}) = y_0 + \sum_{i=1}^{k}(g_i \Delta u (t + k - i))} + y_m(t) + \sum_{j=1}^{M}((g_{j+k}-g_j) \Delta u (t -j))\tag{2.2.7}}
