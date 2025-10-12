@@ -6,11 +6,12 @@
     - [1.4. Tipos de Algoritmos](#14-Tipos-de-Algoritmos)
 - [2. DMC](#2-DMC-Dinamic-Matrix-Control)
     - [2.1. Introducción](#21-Introducción)
-    - [2.2. Futuro](#22-Futuro)
-    - [2.3. Perturbaciones](#23-Perturbaciones)
-    - [2.4. Horizonte de Predicción](#24-Horizonte-de-Predicción)
-    - [2.5. Función Objetivo o  Costo](#25-Función-Objetivo-o-Costo)
-    - [2.6. Pasos](#26-Pasos) 
+    - [2.2. Respuesta Escalón](#22-Respuesta-Escalón)
+    - [2.3. Futuro](#23-Futuro)
+    - [2.4. Perturbaciones](#24-Perturbaciones)
+    - [2.5. Horizonte de Predicción](#25-Horizonte-de-Predicción)
+    - [2.6. Función Objetivo o  Costo](#26-Función-Objetivo-o-Costo)
+    - [2.7. Pasos](#27-Pasos) 
     
 
 # 1. MPC (Model Predict Control)
