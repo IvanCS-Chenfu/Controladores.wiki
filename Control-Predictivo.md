@@ -366,8 +366,11 @@ En la matriz dada por la ecuacion (2.4.5), $(W - F)$ es lo único que varía. Po
 
 
 ## 2.7. Pasos
+- Obtengo el Modelo del Sistema Discreto.
+- Realizo el Step.
+- Obtengo matriz G.
 - Leo la salida de la planta $y(t)$.
-- Calculo el vector de respuesta libre $F(t)$.
+- Calculo el vector de respuesta libre $f(t+k) = y_m(t) + \sum_{j=1}^{M}((g_{j+k}-g_j) \Delta u (t -j))$.
 - Calculo $K = {(G^\top \delta \ G + \lambda I)}^{-1} * G^\top {\lambda}^\top $.
 - Calculo $\Delta U = K * (W - F)$ (primera fila).
 - Calculo $U = U_anterior + \Delta U$.
