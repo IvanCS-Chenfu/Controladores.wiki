@@ -16,6 +16,7 @@
     - [3.1. Introducción](#31-Introducción)
     - [3.2. Función de Transferencia](#32-Función-de-Transferencia)
     - [3.3. Futuro](#33-Futuro)
+    - [3.4. Ecuaciones Diofantinas](#34-Ecuaciones-Diofantinas)
 
 # 1. MPC (Model Predict Control)
 ## 1.1. Definiciones:
@@ -489,3 +490,9 @@ El polinomio $E_jB$ se conoce como $G_j(z^{-1})$ y su casualidad es que cada ele
 <p align="center">
    <img width="500" alt="image" src="https://github.com/user-attachments/assets/15ce45c5-716b-4dd6-bf14-17de31437944" />
 </p>
+
+Finalmente tenemos la misma ecuación que en método DMC.
+
+$$
+\Huge{{\hat{y} = G \Delta u(k+j-1) + f}\tag{3.4.4}}
+$$
