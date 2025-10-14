@@ -20,6 +20,13 @@
     - [3.5. Función Objetivo o  Costo](#35-Función-Objetivo-o-Costo)
     - [3.6. Pasos](#36-Pasos) 
 - [4. Restricciones en los Distintos MPC](#4-Restricciones-en-los-Distintos-MPC)
+    - [4.1. Introducción](#41-Introducción)
+    - [4.2. Incremento en Acción de Control](#42-Incremento-en-Acción-de-Control)
+    - [4.3. Señal de Control](#43-Señal-de-Control)
+    - [4.4. Salida](#44-Salida)
+    - [4.5. Sobreimpulso](#45-Sobreimpulso)
+    - [4.6. Monótono Creciente o Decreciente](#46-Monótono-Creciente-o-Decreciente)
+    - [4.7. Terminal](#47-Terminal)
 
 # 1. MPC (Model Predict Control)
 ## 1.1. Definiciones:
@@ -552,3 +559,39 @@ $$
 
 
 # 4. Restricciones en los Distintos MPC
+
+## 4.1. Introducción
+
+En nuestros sitemas, a veces estamos sujetos a restricciones (la salida no puede ser mayor a un valor, el actuador no puede actuar hasta tanto...).
+
+Esto se puede aplicar en los distintos modelos MPC de la siguiente manera.
+
+Cambiaremos la ecuación de costo:
+
+$$
+\Huge{{J = {min}_x \dfrac{1}{2} \ x^\top H \ x + {f_o}^\top + l}\tag{4.1.1}}
+$$
+
+Esta ecuación está sujeta a dos restricciones
+
+$$
+\Huge{Ax \le b}
+$$
+
+$$
+\Huge{A_{eq}X = b_{eq}}
+$$
+
+**¿?¿?¿?¿?¿?¿**
+
+La intención es obtener las matrices $A$ y $b$ de tus restricciones.
+
+## 4.2. Incremento en Acción de Control.
+$$
+\Huge{{u_{min} \le \Delta u \le u_{max}}\tag{4.2.1}}
+$$
+## 4.3. Señal de Control.
+## 4.4. Salida.
+## 4.5. Sobreimpulso
+## 4.6. Monótono Creciente o Decreciente
+## 4.7. Terminal
