@@ -438,3 +438,54 @@ $$
 $$
 \Huge{{y(k) = - \tilde{a_1}y(k-1) - \tilde{a_2}y(k-2) - ... + b_0u(k-1) + b_1u(k-2) + ... + c_0\varepsilon(k) + c_1\varepsilon(k-1) + ...}\tag{3.3.2}}
 $$
+
+La ecuación (3.3.2) se puede utilizar cambiando $k$ por $k+j$. Casi todos los términos $y$ de un instante vienen dados por valores de instantes anteriores. Casi todos excepto la perturbación $\varepsilon$ que hay que utilzar la de ese mismo instante. Si queremos ver el futuro $k+j$, al no saber la perturbación en instantes futuros, se utiliza la media, que es 0.
+
+## 3.4. Ecuaciones Diofantinas
+Dividimos 1 entre el polinomio $\tilde{A}(z^{-1})$.
+
+<p align="center">
+   <img width="600" alt="image" src="https://github.com/user-attachments/assets/fec3d2c4-dd7c-4dbf-97bd-77a866a80bcb" />
+</p>
+
+Esto es util para obtener el cociente $E_j$ y el resto $F_j*z^{-j}$, los cuales utilizaremos a continuación.
+
+<p align="center">
+   <img width="500" alt="image" src="https://github.com/user-attachments/assets/aa33fbf8-ff11-4934-8027-c362300faf92" />
+</p>
+
+### 3.4.1. Operaciones Matemáticas
+
+$$
+\Huge{{\tilde{A}(z^{-1}) * y(k+j) = B(z^{-1}) * \Delta u(k+j-1) + C(z^{-1}) * \varepsilon(k+j)}\tag{3.4.1}}
+$$
+
+$$
+\Huge{{\tilde{A}E_j * y(k+j) = E_jB * \Delta u(k+j-1) + CE_j * \varepsilon(k+j)}\tag{3.4.2}}
+$$
+
+$$
+\Huge{(1-F_j*z^{-j}) * y(k+j) = E_jB * \Delta u(k+j-1) + CE_j * \varepsilon(k+j)}
+$$
+
+$$
+\Huge{y(k+j) - (F_j*z^{-j}) * y(k+j) = E_jB * \Delta u(k+j-1) + CE_j * \varepsilon(k+j)}
+$$
+
+$$
+\Huge{y(k+j) - F_j * y(k) = E_jB * \Delta u(k+j-1) + CE_j * \varepsilon(k+j)}
+$$
+
+$$
+\Huge{y(k+j)  = F_j * y(k) + E_jB * \Delta u(k+j-1) + CE_j * \varepsilon(k+j)}
+$$
+
+$$
+\Huge{{\hat{y}(k+j)  = F_j * y(k) + E_jB * \Delta u(k+j-1)}\tag{3.4.3}}
+$$
+
+El polinomio $E_jB$ se conoce como $G_j(z^{-1})$ y su casualidad es que cada elemento del polinomio es uno de los coeficientes de la matriz $G$ en el método DMC.
+
+<p align="center">
+   <img width="500" alt="image" src="https://github.com/user-attachments/assets/15ce45c5-716b-4dd6-bf14-17de31437944" />
+</p>
