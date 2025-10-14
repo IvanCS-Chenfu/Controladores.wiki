@@ -746,7 +746,7 @@ I \\
 \le
 \begin{bmatrix}
 1u_{max} - 1(u (k-1) \\
-- 1u_{min} + 1(u (k-1)}
+-1u_{min} + 1(u (k-1)
 \end{bmatrix}
 }\tag{4.3.3}}
 $$
