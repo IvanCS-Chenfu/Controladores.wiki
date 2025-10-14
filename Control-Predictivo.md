@@ -436,5 +436,5 @@ $$
 $$
 
 $$
-\Huge{{y(k) = -(\tilde{A}(z^{-1}) - 1) * y(k) + B(z^{-1}) * \Delta u(k-1) + C(z^{-1}) * \varepsilon(k)}\tag{3.3.2}}
+\Huge{{y(k) = - \tilde{a_1}y(k-1) - \tilde{a_2}y(k-2) - ... + b_0u(k-1) + b_1u(k-2) + ... + c_0\varepsilon(k) + c_1\varepsilon(k-1) + ...}\tag{3.3.2}}
 $$
