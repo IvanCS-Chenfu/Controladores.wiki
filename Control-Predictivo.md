@@ -17,6 +17,8 @@
     - [3.2. Función de Transferencia](#32-Función-de-Transferencia)
     - [3.3. Futuro](#33-Futuro)
     - [3.4. Ecuaciones Diofantinas](#34-Ecuaciones-Diofantinas)
+    - [3.5. Función Objetivo o  Costo](#35-Función-Objetivo-o-Costo)
+    - [3.6. Pasos](#36-Pasos) 
 
 # 1. MPC (Model Predict Control)
 ## 1.1. Definiciones:
