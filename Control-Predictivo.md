@@ -12,7 +12,9 @@
     - [2.5. Horizonte de Predicción](#25-Horizonte-de-Predicción)
     - [2.6. Función Objetivo o  Costo](#26-Función-Objetivo-o-Costo)
     - [2.7. Pasos](#27-Pasos) 
-    
+- [3. GPC](#3-GPC-Generalize-Predictive-Controler)
+    - [3.1. Introducción](#31-Introducción)
+    - [3.2. Función de Transferencia](#32-Función-de-Transferencia)
 
 # 1. MPC (Model Predict Control)
 ## 1.1. Definiciones:
@@ -300,6 +302,8 @@ $$
 \Huge{{J = \sum_{j=1}^{P}(\delta(j) \ [y(t+j) - W(t+j)]²) \ + \ \sum_{j=1}^{N}(\lambda(j) \ [\Delta u (t + j - 1)]²)}\tag{2.6.1}}
 $$
 
+$\Delta u$ se mide en el instante anterior a $y$ ya que al incrementar $U$ no veremos los cambios en ese mismo momento, sino que empezaremos a verlos en el siguiente instante.
+
 ### 2.6.1. Operaciones Matemáticas (Matrices)
 
 $$
@@ -374,3 +378,42 @@ En la matriz dada por la ecuacion (2.4.5), $(W - F)$ es lo único que varía. Po
 - Calculo $K = {(G^\top \delta \ G + \lambda I)}^{-1} * G^\top {\lambda}^\top $.
 - Calculo $\Delta U = K * (W - F)$ (primera fila). Para que el controlador se adelante, le doy las referencias futuras en vez de las actuales.
 - Calculo $U = U_{anterior} + \Delta U$.
+
+
+Tenemos
+# 3. GPC (Generalized Predictive Controler)
+## 3.1. Introducción 
+- Es prácticamente igual que el método DMC anterior, sin embargo, se utiliza la función de transferencia discreta diréctamente (no la respuesta ante una acción "Step").
+- La función objetivo es la misma.
+
+## 3.2. Función de Transferencia
+
+Tenemos la función de transferencia del modelo dada por:
+
+$$
+\Huge{{y(k) = \dfrac{B(z^{-1})}{A(z^{-1})} * u(k-1)}\tag{3.2.1}}
+$$
+
+Pasando el denominador al otro lado de la igualdad y sumandole una perturbación, tenemos la siguiente ecuación.
+
+$$
+\Huge{{A(z^{-1}) * y(k) = B(z^{-1}) * u(k-1) + C(z^{-1}) * \dfrac{\varepsilon(k)}{\Delta}}\tag{3.2.2}}
+$$
+
+- Polinomio Denominador: $A(z^{-1}) = 1 + a_1(z^{-1}) + a_2(z^{-2}) + a_3(z^{-3}) + ...$.
+- Polinomio Numerador: $B(z^{-1}) = b_0 + b_1(z^{-1}) + b_2(z^{-2}) + b_3(z^{-3}) + ...$.
+- Polinomio Perturbación: $A(z^{-1}) = c_0 + c_1(z^{-1}) + c_2(z^{-2}) + c_3(z^{-3}) + ...$.
+- Ruido blanco de Media Nula: $\varepsilon(k)$.
+- Integrador: $\Delta = 1 - z^{-1}$
+
+$u$ se mide en el instante anterior a $y$ ya que al incrementar $u$ no veremos los cambios en ese mismo momento, sino que empezaremos a verlos en el siguiente instante.
+
+Finalmente pasamos multiplicamos la ecuación (3.2.2) por $\Delta$.
+
+$$
+\Huge{\Delta A(z^{-1}) * y(k) = B(z^{-1}) * \Delta u(k-1) + C(z^{-1}) * \varepsilon(k)}
+$$
+
+$$
+\Huge{{\tilde{A}(z^{-1}) * y(k) = B(z^{-1}) * u(k-1) + C(z^{-1}) * \dfrac{\varepsilon(k)}{\Delta}}\tag{3.2.3}}
+$$
