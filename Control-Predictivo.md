@@ -586,12 +586,172 @@ $$
 
 La intención es obtener las matrices $A$ y $b$ de tus restricciones.
 
-## 4.2. Incremento en Acción de Control.
+## 4.2. Incremento en Acción de Control
 $$
 \Huge{{u_{min} \le \Delta u \le u_{max}}\tag{4.2.1}}
 $$
-## 4.3. Señal de Control.
-## 4.4. Salida.
+
+Empecemos con $\Delta u \le u_{max}$.
+
+$$
+\Huge{\Delta u \le u_{max}}
+$$
+
+$$
+\Huge
+{I*
+\begin{bmatrix}
+\Delta u (k) \\
+\Delta u (k + 1) \\
+\vdots \\
+\Delta u (k + N_u -1)
+\end{bmatrix}
+\le
+\begin{bmatrix}
+u_{max} \\
+u_{max}\\
+\vdots \\
+u_{max}
+\end{bmatrix}
+}
+$$
+
+$$
+\Huge{{I * \Delta u \le 1u_{max}}\tag{4.2.2}}
+$$
+
+Sigamos con $u_{min} \le \Delta u$.
+
+$$
+\Huge{u_{min} \le \Delta u}
+$$
+
+$$
+\Huge
+{I*
+\begin{bmatrix}
+\Delta u (k) \\
+\Delta u (k + 1) \\
+\vdots \\
+\Delta u (k + N_u -1)
+\end{bmatrix}
+\ge
+\begin{bmatrix}
+u_{min} \\
+u_{min}\\
+\vdots \\
+u_{min}
+\end{bmatrix}
+}
+$$
+
+$$
+\Huge
+{-I*
+\begin{bmatrix}
+\Delta u (k) \\
+\Delta u (k + 1) \\
+\vdots \\
+\Delta u (k + N_u -1)
+\end{bmatrix}
+\le
+-\begin{bmatrix}
+u_{min} \\
+u_{min}\\
+\vdots \\
+u_{min}
+\end{bmatrix}
+}
+$$
+
+$$
+\Huge{{-I * \Delta u \le -1u_{min}}\tag{4.2.3}}
+$$
+
+Juntar ambas desigualdades.
+
+$$
+\Huge
+{{
+\begin{bmatrix}
+I \\
+-{I}
+\end{bmatrix}
+\Delta u
+\le
+\begin{bmatrix}
+1u_{max} \\
+-{1u_{min}}
+\end{bmatrix}
+}\tag{4.2.4}}
+$$
+
+## 4.3. Señal de Control
+
+$$
+\Huge{{u_{min} \le u(k) \le u_{max}}\tag{4.3.1}}
+$$
+
+$$
+\Huge{u(k) = u(k-1) + \Delta u(k)}
+$$
+
+$$
+\Huge{u(k+1) = u(k-1) + \Delta u(k) + \Delta u(k+1)}
+$$
+
+$$
+\Huge{u(k+2) = u(k-1) + \Delta u(k) + \Delta u(k+1) + \Delta u(k+2)}
+$$
+
+$$
+\Huge
+{{
+1u_{min} \le
+I
+\ \begin{bmatrix}
+\Delta u (k) \\
+\Delta u (k + 1) \\
+\vdots \\
+\Delta u (k + N_u -1)
+\end{bmatrix}
++
+1(u (k-1)) \le 1u_{max}
+}\tag{4.3.2}}
+$$
+
+$$
+\Huge
+{
+1u_{min} - 1(u (k-1)) \le
+I
+\ \begin{bmatrix}
+\Delta u (k) \\
+\Delta u (k + 1) \\
+\vdots \\
+\Delta u (k + N_u -1)
+\end{bmatrix}
+\le 1u_{max} - 1(u (k-1))
+}
+$$
+
+$$
+\Huge
+{{
+\begin{bmatrix}
+I \\
+-{I}
+\end{bmatrix}
+\Delta u
+\le
+\begin{bmatrix}
+1u_{max} - 1(u (k-1) \\
+- 1u_{min} + 1(u (k-1)}
+\end{bmatrix}
+}\tag{4.3.3}}
+$$
+
+## 4.4. Salida
 ## 4.5. Sobreimpulso
 ## 4.6. Monótono Creciente o Decreciente
 ## 4.7. Terminal
