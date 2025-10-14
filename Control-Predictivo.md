@@ -375,9 +375,9 @@ En la matriz dada por la ecuacion (2.4.5), $(W - F)$ es lo único que varía. Po
 - Obtengo el Modelo del Sistema Discreto.
 - Realizo el Step.
 - Obtengo matriz G.
+- Calculo $K = {(G^\top \delta \ G + \lambda I)}^{-1} * G^\top {\lambda}^\top $.
 - Leo la salida de la planta $y(t)$.
 - Calculo el vector de respuesta libre $f(t+k) = y_m(t) + \sum_{j=1}^{M}((g_{j+k}-g_j) \Delta u (t -j))$.
-- Calculo $K = {(G^\top \delta \ G + \lambda I)}^{-1} * G^\top {\lambda}^\top $.
 - Calculo $\Delta U = K * (W - F)$ (primera fila). Para que el controlador se adelante, le doy las referencias futuras en vez de las actuales.
 - Calculo $U = U_{anterior} + \Delta U$.
 
@@ -525,3 +525,23 @@ $$
 Cada columna de $G'(z^{-1})$ es el resultado de los $N_2 - N_1$ elementos del vector resultado $G_j = E_j * B$. El $z^i$ significa que de lo elementos del vector $G_j$ se empiezan a obtener los datos eliminando los $i$ elementos.
 
 **Hay que tener mucho cuidado al calcular F y G'. Todos los elementos $z^i$ son movimientos en columnas de las matrices.**
+
+## 3.5. Función Objetivo o Costo
+Es prácticamente la misma ecuación que en el método DMC.
+
+$$
+\Huge{{J = \sum_{j=N_1}^{N_2}(\delta(j) \ [y(t+j) - W(t+j)]²) \ + \ \sum_{j=1}^{N_u}(\lambda(j) \ [\Delta u (t + j - 1)]²)}\tag{2.6.1}}
+$$
+
+$$
+\Huge{{\Delta U = {(G^\top \delta \ G + \lambda I)}^{-1} * G^\top {\lambda}^\top (W - F) }\tag{2.6.5}}
+$$
+
+## 3.6. Pasos
+- Obtengo el Modelo del Sistema Discreto (Función de Transferencia).
+- Obtengo matriz G.
+- Calculo $K = {(G^\top \delta \ G + \lambda I)}^{-1} * G^\top {\lambda}^\top $.
+- Leo la salida de la planta $y(t)$.
+- Calculo el vector de respuesta libre $f$
+- Calculo $\Delta U = K * (W - F)$ (primera fila). Para que el controlador se adelante, le doy las referencias futuras en vez de las actuales.
+- Calculo $U = U_{anterior} + \Delta U$.
