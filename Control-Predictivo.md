@@ -19,6 +19,7 @@
     - [3.4. Ecuaciones Diofantinas](#34-Ecuaciones-Diofantinas)
     - [3.5. Función Objetivo o  Costo](#35-Función-Objetivo-o-Costo)
     - [3.6. Pasos](#36-Pasos) 
+- [4. Restricciones en los Distintos MPC](#4-Restricciones-en-los-Distintos-MPC)
 
 # 1. MPC (Model Predict Control)
 ## 1.1. Definiciones:
@@ -547,3 +548,7 @@ $$
 - Calculo el vector de respuesta libre $f$
 - Calculo $\Delta U = K * (W - F)$ (primera fila). Para que el controlador se adelante, le doy las referencias futuras en vez de las actuales.
 - Calculo $U = U_{anterior} + \Delta U$.
+
+
+
+# 4. Restricciones en los Distintos MPC
