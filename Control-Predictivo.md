@@ -15,6 +15,7 @@
 - [3. GPC](#3-GPC-Generalize-Predictive-Controler)
     - [3.1. Introducción](#31-Introducción)
     - [3.2. Función de Transferencia](#32-Función-de-Transferencia)
+    - [3.3. Futuro](#33-Futuro)
 
 # 1. MPC (Model Predict Control)
 ## 1.1. Definiciones:
@@ -415,5 +416,25 @@ $$
 $$
 
 $$
-\Huge{{\tilde{A}(z^{-1}) * y(k) = B(z^{-1}) * u(k-1) + C(z^{-1}) * \dfrac{\varepsilon(k)}{\Delta}}\tag{3.2.3}}
+\Huge{{\tilde{A}(z^{-1}) * y(k) = B(z^{-1}) * \Delta u(k-1) + C(z^{-1}) * \varepsilon(k)}\tag{3.2.3}}
+$$
+
+
+## 3.3. Futuro
+La idea es obtener una ecuación de $y(k+j)$.
+
+Sabiendo que $\tilde{A}(z^{-1}) = 1 + \tilde{a_1}(z^{-1}) + \tilde{a_2}(z^{-2}) + \tilde{a_3}(z^{-3}) + ...$, podemos deducir lo siguiente:
+
+$$
+\Huge{{\tilde{A}(z^{-1}) * y(k) = y(k) + (\tilde{A}(z^{-1}) - 1) * y(k)}\tag{3.3.1}}
+$$
+
+Sabiendo que $z^{-1}*x(k) = x(k-1)$ y aplicando la ecuación (3.3.1):
+
+$$
+\Huge{y(k) = -(\tilde{A}(z^{-1}) - 1) * y(k) + B(z^{-1}) * \Delta u(k-1) + C(z^{-1}) * \varepsilon(k)}
+$$
+
+$$
+\Huge{{y(k) = -(\tilde{A}(z^{-1}) - 1) * y(k) + B(z^{-1}) * \Delta u(k-1) + C(z^{-1}) * \varepsilon(k)}\tag{3.3.2}}
 $$
