@@ -485,7 +485,7 @@ $$
 \Huge{{\hat{y}(k+j)  = F_j * y(k) + E_jB * \Delta u(k+j-1)}\tag{3.4.3}}
 $$
 
-El polinomio $E_jB$ se conoce como $G_j(z^{-1})$ y su casualidad es que cada elemento del polinomio es uno de los coeficientes de la matriz $G$ en el método DMC.
+El polinomio $E_jB$ se conoce como $G_j(z^{-1})$ y su casualidad es que cada elemento del polinomio es uno de los coeficientes de la matriz $G$ en el método DMC. 
 
 <p align="center">
    <img width="500" alt="image" src="https://github.com/user-attachments/assets/15ce45c5-716b-4dd6-bf14-17de31437944" />
@@ -496,3 +496,32 @@ Finalmente tenemos la misma ecuación que en método DMC.
 $$
 \Huge{{\hat{y} = G \Delta u(k+j-1) + f}\tag{3.4.4}}
 $$
+
+- La matriz $G$ no es $G_j(z^{-1})$, $G_j(z^{-1})$ es un vector y hay que utilizar sus elementos para formar la matriz:
+
+<p align="center">
+   <img width="250" alt="image" src="https://github.com/user-attachments/assets/a5a03a73-c3a2-41ce-9c54-44ac71badfe3" />
+</p>
+
+Esta $f$ no es solo $F_j * y(k)$, también se ecuentran términos devidos a ceros en la función de transferencia $G'(z^{-1}) * \Delta u (k-1)$. Estos términos tienen que ver con las acciones pasadas.
+
+$$
+\Huge{{f = F_j * y(k) + G'(z^{-1}) * \Delta u (k-1)}\tag{3.4.5}}
+$$
+
+En el calculo de $G'(z^{-1})$, se sigue lo siguiente:
+
+$$
+\Huge{
+\begin{bmatrix}
+z G_1(z^{-1}) \\
+z² G_2(z^{-1}) \\
+z³ G_3(z^{-1}) \\
+\vdots
+\end{bmatrix}=(G'(z^{-1}))
+}
+$$
+
+Cada columna de $G'(z^{-1})$ es el resultado de los $N_2 - N_1$ elementos del vector resultado $G_j = E_j * B$. El $z^i$ significa que de lo elementos del vector $G_j$ se empiezan a obtener los datos eliminando los $i$ elementos.
+
+**Hay que tener mucho cuidado al calcular F y G'. Todos los elementos $z^i$ son movimientos en columnas de las matrices.**
