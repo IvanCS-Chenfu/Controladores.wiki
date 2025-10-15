@@ -17,7 +17,7 @@
     - [3.2. Función de Transferencia](#32-Función-de-Transferencia)
     - [3.3. Futuro](#33-Futuro)
     - [3.4. Ecuaciones Diofantinas](#34-Ecuaciones-Diofantinas)
-    - [3.5. Función Objetivo o  Costo](#35-Función-Objetivo-o-Costo)
+    - [3.5. Función Objetivo o Costo](#35-Función-Objetivo-o-Costo)
     - [3.6. Pasos](#36-Pasos) 
 - [4. Restricciones en los Distintos MPC](#4-Restricciones-en-los-Distintos-MPC)
     - [4.1. Introducción](#41-Introducción)
@@ -27,6 +27,12 @@
     - [4.5. Sobreimpulso](#45-Sobreimpulso)
     - [4.6. Monótono Creciente o Decreciente](#46-Monótono-Creciente-o-Decreciente)
     - [4.7. Terminal](#47-Terminal)
+- [5. MPC en Espacio de Estados](#5-MPC-en-Espacio-de-Estados)
+    - [5.1. Introducción](#51-Introducción)
+    - [5.2. Nueva Variable de Estado](#52-Nueva-Variable-de-Estado)
+    - [5.3. Futuro](#53-Futuro)
+    - [3.4. Función Objetivo o Costo](#34-Función-Objetivo-o-Costo)
+
 
 # 1. MPC (Model Predict Control)
 ## 1.1. Definiciones:
@@ -894,4 +900,195 @@ $$
 
 $$
 \Huge{{\tilde{G} * \Delta u = \tilde{W} - \tilde{f}}\tag{4.7.3}}
+$$
+
+
+
+# 5. MPC en Espacio de Estados
+## 5.1. Introducción
+Un Espacio de Estados viene dado por la siguiente expresión (suponiendo que la salida $y(k)$ no depende de la señal de control $u(k)$:
+
+$$
+\Huge{{x(k+1) = Ax(k) + Bu(k)}\tag{5.1.1}}
+$$
+
+$$
+\Huge{{y(k) = Cx(k)}\tag{5.1.2}}
+$$
+
+## 5.2. Nueva Variable de Estado
+
+Vamos a expresarlas variables de estado $x(k)$ y de control $u(k)$ como diferencias.
+
+$$
+\Huge{{\Delta x(k+1) = A \Delta x(k) + B \Delta u(k)}\tag{5.2.1}}
+$$
+
+$$
+\Huge{y(k+1) - y(k) = C \Delta x(k+1)}
+$$
+
+$$
+\Huge{{y(k+1) = C \Delta x(k+1) + y(k)}\tag{5.2.2}}
+$$
+
+$$
+\Huge{{y(k+1) = CA \Delta x(k) + CB \Delta u(k) + y(k)}\tag{5.2.3}}
+$$
+
+Nuestra nueva variable de estado será la siguiente:
+
+$$
+\Huge{{
+x(k) =
+\begin{bmatrix}
+{\Delta x(k)}^\top \\
+y(k)
+\end{bmatrix}
+}\tag{5.2.4}}
+$$
+
+Por lo que nuestra nuevas ecuaciones (5.1.1) y (5.1.2) son:
+
+$$
+\Huge{{
+\begin{bmatrix}
+\Delta x(k+1) \\
+y(k+1)
+\end{bmatrix}
+\=
+\begin{bmatrix}
+A & 0 \\
+CA & 1
+\end{bmatrix}
+*
+\begin{bmatrix}
+\Delta x(k) \\
+y(k)
+\end{bmatrix}
++
+\begin{bmatrix}
+B \\
+CB
+\end{bmatrix}
+*
+\Delta u(k)
+}\tag{5.2.5}}
+$$
+
+$$
+\Huge{{
+y(k)
+\=
+\begin{bmatrix}
+0 & 1
+\end{bmatrix}
+*
+\begin{bmatrix}
+\Delta x(k) \\
+y(k)
+\end{bmatrix}
+}\tag{5.2.6}}
+$$
+
+**A partir de este momento, nuestro nuevo Espacio de Estados es el dado por las ecuaciones (5.2.5) y (5.2.6)**
+
+## 5.3. Futuro
+Observemos que pasa si en nuestro nuevo espacio de estados vamos calculando los distinso $x(k+j)$.
+
+$$
+\Huge{{x(k+1) = Ax(k) + B \Delta u(k)}\tag{5.3.1}}
+$$
+
+$$
+\Huge{x(k+2) = A²x(k) + AB \Delta  u(k) + B \Delta u(k+1)}
+$$
+
+$$
+\Huge{x(k+3) = A³x(k) + A²B \Delta u(k) + AB \Delta u(k+1) + B \Delta u(k+2)}
+$$
+
+$$
+\Huge{{x(k+N_P) = A^{N_P}x(k) + A^{N_P-1}B \Delta u(k) + A^{N_P-2}B \Delta u(k+1) + \ldots + A^{N_P-N_C}B \Delta u(k+N_C-1)}\tag{5.3.2}}
+$$
+
+Ahora observaremos lo mismo pero de la salida de nuestro sistema.
+
+$$
+\Huge{{y(k+1) = Cx(k+1)}\tag{5.3.3}}
+$$
+
+$$
+\Huge{y(k+1) = CAx(k) + CB \Delta u(k)}
+$$
+
+$$
+\Huge{y(k+2) = CA²x(k) + CAB \Delta u(k) + CB \Delta u(k+1)}
+$$
+
+$$
+\Huge{y(k+2) = CA³x(k) + CA²B \Delta u(k) CAB \Delta u(k+1) + CB \Delta u(k+2)}
+$$
+
+$$
+\Huge{{y(k+N_P) = CA^{N_P}x(k) + CA^{N_P-1}B \Delta u(k) CA^{N_P-2}B \Delta u(k+1) + \ldots + CA^{N_P-N_C}B \Delta u(k+N_C-1)}\tag{5.3.4}}
+$$
+
+Una vez sabido esto tenemos la siguiente ecuación:
+
+$$
+\Huge{{Y = Fx(k) + G\Delta U}\tag{5.3.4}}
+$$
+
+$$
+\Huge
+{
+Y=
+\begin{bmatrix}
+y(k+1) & y(k+2) & \ldots & y(k+N_P)
+\end{bmatrix}^\top
+}
+$$
+
+$$
+\Huge
+{
+\Delta U=
+\begin{bmatrix}
+\Delta u(k) & \Delta u(k+1) & \ldots & \Delta u(k+N_C-1)
+\end{bmatrix}^\top
+}
+$$
+
+$$
+\Huge
+{
+F=
+\begin{bmatrix}
+CA & CA² & \ldots & CA^{N_P}
+\end{bmatrix}^\top
+}
+$$
+
+$$
+\Huge
+{
+F=
+\begin{bmatrix}
+CB & 0 & 0 & \ldots & 0 \\
+CAB & CB & 0 & \ldots & 0 \\
+CA²B & CAB & CB & \ldots & 0 \\
+\vdots & \vdots & \vdots & \ddots & \vdots \\
+CA^{N_p-1}B & CA^{N_p-2}B & CA^{N_p-3}B & \ldots & CB
+\end{bmatrix}
+}
+$$
+
+** ¿?¿?¿¿?¿?¿? Juraría que siempre N_P = N_C, o al menos en estos ejemplos**
+
+# 5.4. Funcion Objetivo o Costo
+Es la misma de siempre, por lo que $\Delta u$ se obtiene de la misma manera.
+
+$$
+\Huge{{J = {(\hat{Y}-W)}^\top \delta \ (\hat{Y}-W) + \lambda U^\top U}\tag{2.6.2}}
 $$
