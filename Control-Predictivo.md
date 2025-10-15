@@ -1084,7 +1084,7 @@ CA^{N_p-1}B & CA^{N_p-2}B & CA^{N_p-3}B & \ldots & CB
 }
 $$
 
-** ¿?¿?¿¿?¿?¿? Juraría que siempre N_P = N_C, o al menos en estos ejemplos**
+**¿?¿?¿¿?¿?¿? Juraría que siempre N_P = N_C, o al menos en estos ejemplos**
 
 # 5.4. Función Objetivo o Costo
 Es la misma de siempre, por lo que $\Delta u$ se obtiene de la misma manera.
