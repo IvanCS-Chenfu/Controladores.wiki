@@ -31,7 +31,7 @@
     - [5.1. Introducción](#51-Introducción)
     - [5.2. Nueva Variable de Estado](#52-Nueva-Variable-de-Estado)
     - [5.3. Futuro](#53-Futuro)
-    - [3.4. Función Objetivo o Costo](#34-Función-Objetivo-o-Costo)
+    - [5.4. Función Objetivo o Costo](#34-Función-Objetivo-o-Costo)
 
 
 # 1. MPC (Model Predict Control)
@@ -1086,7 +1086,7 @@ $$
 
 ** ¿?¿?¿¿?¿?¿? Juraría que siempre N_P = N_C, o al menos en estos ejemplos**
 
-# 5.4. Funcion Objetivo o Costo
+# 5.4. Función Objetivo o Costo
 Es la misma de siempre, por lo que $\Delta u$ se obtiene de la misma manera.
 
 $$
