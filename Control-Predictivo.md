@@ -586,6 +586,8 @@ $$
 
 La intención es obtener las matrices $A$ y $b$ de tus restricciones.
 
+Un consejo es realizar la acción restritctiva entre dos umbrales (desde que hay un cambio de referencia hasta que se estabiliza) con el fin de ahorrar tiempo computacional.
+
 ## 4.2. Incremento en Acción de Control
 $$
 \Huge{{u_{min} \le \Delta u \le u_{max}}\tag{4.2.1}}
@@ -708,8 +710,16 @@ $$
 \Huge
 {{
 1u_{min} \le
-I
 \ \begin{bmatrix}
+1 & 0 & \ldots & 0 \\
+1 & 1 & \ldots & 0 \\
+\vdots & \vdots & \ddots & \vdots \\
+1 & 1 & \ldots & 1
+\end{bmatrix}
+\
+*
+\ 
+\begin{bmatrix}
 \Delta u (k) \\
 \Delta u (k + 1) \\
 \vdots \\
@@ -724,7 +734,7 @@ $$
 \Huge
 {
 1u_{min} - 1(u (k-1)) \le
-I
+T
 \ \begin{bmatrix}
 \Delta u (k) \\
 \Delta u (k + 1) \\
@@ -739,8 +749,8 @@ $$
 \Huge
 {{
 \begin{bmatrix}
-I \\
--{I}
+T \\
+-{T}
 \end{bmatrix}
 \Delta u
 \le
@@ -752,6 +762,107 @@ I \\
 $$
 
 ## 4.4. Salida
+
+$$
+\Huge{{y_{min} \le y(k) \le y_{max}}\tag{4.4.1}}
+$$
+
+$$
+\Huge{{y = G \Delta u + f}\tag{4.4.1}}
+$$
+
+$$
+\Huge{{1y_{min} \le G \Delta u + f \le 1y_{max}}\tag{4.4.2}}
+$$
+
+$$
+\Huge{{1y_{min} - f \le G \Delta u \le 1y_{max} - f}\tag{4.4.3}}
+$$
+
+$$
+\Huge
+{{
+\begin{bmatrix}
+G \\
+-{G}
+\end{bmatrix}
+\Delta u
+\le
+\begin{bmatrix}
+1y_{max} - f \\
+-1y_{min} + f
+\end{bmatrix}
+}\tag{4.4.4}}
+$$
+
 ## 4.5. Sobreimpulso
+Es diferente al resto. Lo que queremos es que si la nueva referencia es mayor a la anterior, la salida $y(k)$ no supere a la referencia $w(k)$. En el caso contrario (la referencia nueva es menor a la anterior), que $y(k) no sea inferior a $w(k)$.
+**No se deben realizar las restricciones a la vez (juntar ambas matrices en una), dependiendo de las referencias o se realizará una u otra.**
+
+$$
+\Huge{{y(k) \le w(k)}\tag{4.5.1}}
+$$
+
+$$
+\Huge{G \Delta u + f \le w(k)}
+$$
+
+$$
+\Huge{{G \Delta u \le w(k) - f}\tag{4.5.2}}
+$$
+
+$$
+\Huge{{y(k) \ge w(k)}\tag{4.5.3}}
+$$
+
+$$
+\Huge{{-G \Delta u \le -w(k) + f}\tag{4.5.4}}
+$$
+
 ## 4.6. Monótono Creciente o Decreciente
+
+Pasa igual que en la anterior. Si la referencia actual es mayor que la anterior $y(k+j-1) \le y(k+j)$. En el caso contrario $y(k+j-1) \ge y(k+j)$.
+
+$$
+\Huge{{y(k+j-1) \le y(k+j)}\tag{4.6.1}}
+$$
+
+$$
+\Huge
+{
+\begin{bmatrix}
+y(k+N_1-1) \\
+y(k+N_1) \\
+y(k+N_1+1) \\
+\ldots \\
+y(k+N_2-1) \\
+\end{bmatrix}
+\
+\le
+\
+\begin{bmatrix}
+y(k+N_1) \\
+y(k+N_1+1) \\
+y(k+N_1+2) \\
+\ldots \\
+y(k+N_2) \\
+\end{bmatrix}
+}
+$$
+
+$$
+\Huge{{z^{-1}(G \Delta u + f) \le G \Delta u + f}\tag{4.6.2}}
+$$
+
+$$
+\Huge{{(z^{-1}G - G) * \Delta u \le f - z^{-1}f}\tag{4.6.3}}
+$$
+
+$$
+\Huge{{y(k+j-1) \ge y(k+j)}\tag{4.6.4}}
+$$
+
+$$
+\Huge{{(G - z^{-1}G) * \Delta u \le z^{-1}f - f }\tag{4.6.5}}
+$$
 ## 4.7. Terminal
