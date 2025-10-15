@@ -569,7 +569,15 @@ Esto se puede aplicar en los distintos modelos MPC de la siguiente manera.
 Cambiaremos la ecuación de costo:
 
 $$
-\Huge{{J = {min}_x \dfrac{1}{2} \ x^\top H \ x + {f_o}^\top + l}\tag{4.1.1}}
+\Huge{{J = {min}_x \dfrac{1}{2} \ x^\top H \ x + {f_o}^\top}\tag{4.1.1}}
+$$
+
+$$
+\Huge{{H = G^\top Q_{\delta} \ G + Q_{\lambda}}\tag{4.1.2}}
+$$
+
+$$
+\Huge{{f_o = {(f-w)}^\top Q_{\delta} \ G}\tag{4.1.3}}
 $$
 
 Esta ecuación está sujeta a dos restricciones
@@ -584,7 +592,8 @@ $$
 
 **¿?¿?¿?¿?¿?¿**
 
-La intención es obtener las matrices $A$ y $b$ de tus restricciones.
+La intención es obtener las matrices $A$ y $b$ (o $A_{eq}$ y $b_{eq}$ en el último caso) de tus restricciones.
+Finalmente se llamará a la función de Matlab ```x = quadprog(H,F_o,A,b,A_eq,B_eq)```, donde ```x(1)``` será igual a $\Delta u$.
 
 Un consejo es realizar la acción restritctiva entre dos umbrales (desde que hay un cambio de referencia hasta que se estabiliza) con el fin de ahorrar tiempo computacional.
 
@@ -865,4 +874,24 @@ $$
 $$
 \Huge{{(G - z^{-1}G) * \Delta u \le z^{-1}f - f }\tag{4.6.5}}
 $$
+
 ## 4.7. Terminal
+Queremos que al final de nuestro horizonte $k+N_2$ tengamos la siguiente igualdad
+
+$$
+\Huge{{y(k+N_2) = w(k+N_2)}\tag{4.7.1}}
+$$
+
+Dado $\tilde{X}$ igual a la última fila de la matriz $X$.
+
+$$
+\Huge{\tilde{Y} = \tilde{W}}\tag{4.7.2}}
+$$
+
+$$
+\Huge{\tilde{G} * \Delta u + \tilde{f} = \tilde{W}}
+$$
+
+$$
+\Huge{{\tilde{G} * \Delta u = \tilde{W} - \tilde{f}}\tag{4.7.3}}
+$$
