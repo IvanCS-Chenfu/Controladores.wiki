@@ -32,7 +32,7 @@
     - [5.2. Nueva Variable de Estado](#52-Nueva-Variable-de-Estado)
     - [5.3. Futuro](#53-Futuro)
     - [5.4. Función Objetivo o Costo](#54-Función-Objetivo-o-Costo)
-
+- [6. MIMO MPC](#6-MIMO-MPC)
 
 # 1. MPC (Model Predict Control)
 ## 1.1. Definiciones:
@@ -1086,9 +1086,11 @@ $$
 
 **¿?¿?¿¿?¿?¿? Juraría que siempre N_P = N_C, o al menos en estos ejemplos**
 
-# 5.4. Función Objetivo o Costo
+## 5.4. Función Objetivo o Costo
 Es la misma de siempre, por lo que $\Delta u$ se obtiene de la misma manera.
 
 $$
 \Huge{{J = {(\hat{Y}-W)}^\top \delta \ (\hat{Y}-W) + \lambda U^\top U}\tag{2.6.2}}
 $$
+
+# 6. MIMO MPC
