@@ -885,7 +885,7 @@ $$
 Dado $\tilde{X}$ igual a la última fila de la matriz $X$.
 
 $$
-\Huge{\tilde{Y} = \tilde{W}}\tag{4.7.2}}
+\Huge{{\tilde{Y} = \tilde{W}}\tag{4.7.2}}
 $$
 
 $$
