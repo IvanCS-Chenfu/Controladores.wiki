@@ -1094,3 +1094,11 @@ $$
 $$
 
 # 6. MIMO MPC
+## 6.1. Introducción
+Un sistema MIMO es un sistema de Multiples Entradas y Múltiples Salidas.
+
+Muchas veces, cada entrada no afecta solamente a su salida por lo que no se puede controlar por separado (por ejemplo, controlar la temperatura afecta a la presión). Por ello, si queremos controlar cada variable por separado, debemos saber como afecta cada entrada a todas las salidas.
+
+<p align="center">
+   <img width="600" alt="image" src="https://github.com/user-attachments/assets/b9aba0d6-e3b9-43dc-bb92-6c19a4206549" />
+</p>
