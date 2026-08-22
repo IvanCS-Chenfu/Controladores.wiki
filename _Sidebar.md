@@ -1,4 +1,4 @@
 - [Controladores](https://github.com/IvanCS-Chenfu/Controladores/wiki)
    - [PID](https://github.com/IvanCS-Chenfu/Controladores/wiki/PID)
-   - [Predictivo]()
+   - [Control Predictivo](https://github.com/IvanCS-Chenfu/Controladores/wiki/Control-Predictivo)
 - [Home](https://github.com/IvanCS-Chenfu/IvanCS-Chenfu/wiki)
